@@ -569,7 +569,7 @@ render();
 /* ---------- data: Firebase + PIN ---------- */
 /* CONFIGURAZIONE: incolla qui la configurazione web del tuo progetto Firebase */
 const FIREBASE={apiKey:'AIzaSyBg0jxLAuF5y5fnW1e-vpQEL05iZndsvDc',authDomain:'weekend-gozo.firebaseapp.com',databaseURL:'https://weekend-gozo-default-rtdb.europe-west1.firebasedatabase.app',projectId:'weekend-gozo',storageBucket:'weekend-gozo.firebasestorage.app',messagingSenderId:'1030318056571',appId:'1:1030318056571:web:5bca5e99286e42e96aaede'};
-const PINS={'8e0d16237585851a6c730a201ffe5465812343e31739ca6c484bce73e316cb33':['f1','bf46db4e92fdb372750ee78bc8439516dc4c2187'],'47822afda4cce112af216db7593e14065fdec091bf5f8d903bf13916da0a5e06':['f2','8fb69b989c3241865c9ef9ccd4d9e2e90bcd4aed'],'4491bcdff86fcdcdec40e14acbe631c5e0410f2dc08385958c8a8cd0e057a958':['f3','4c1eca38bbdb8aeff74f507459cd4050bf4e450c']};
+const PINS={'8e0d16237585851a6c730a201ffe5465812343e31739ca6c484bce73e316cb33':['f1','bf46db4e92fdb372750ee78bc8439516dc4c2187','Valerio'],'80f56c4f1d507789ba1548a4817d25768487e2ab382add688bb0d3a04810ab01':['f1','5e159e0f77aa063ddd339546faa0a7d4572ed41b','Laura'],'47822afda4cce112af216db7593e14065fdec091bf5f8d903bf13916da0a5e06':['f2','8fb69b989c3241865c9ef9ccd4d9e2e90bcd4aed','Pietro'],'21d0a51785d486c03e690891450b1ae29462b28b12839bd7d180b43b71d18d60':['f2','1156f1bda40e2f1ee7d16c4f264bd4677f58b414','Lucia'],'4491bcdff86fcdcdec40e14acbe631c5e0410f2dc08385958c8a8cd0e057a958':['f3','4c1eca38bbdb8aeff74f507459cd4050bf4e450c','Placido'],'a9951583e420454093cd35d4f05188f54b24ed1d427983ed4168068a86f439af':['f3','6dc8041939b70e680861be141f73f5b614860bc3','Linda']};
 const GAMES=[
  ['Caccia al tesoro','bambini','Indizi nascosti in casa o in giardino, ognuno porta al successivo. Premio finale: una scatola di cioccolatini.','Carta e penne, scatola di cioccolatini'],
  ['Strega comanda colore','bambini','La strega chiama un colore: tutti corrono a toccare qualcosa di quel colore prima di essere presi.',''],
@@ -583,7 +583,7 @@ const GAMES=[
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function start(pin){$('#lock').hidden=true;const e=PINS[await sha('gozo-pin:'+pin)],mk=(await sha('gozo-mask:'+pin)).slice(0,40);
   const room=[...e[1]].map((c,i)=>(parseInt(c,16)^parseInt(mk[i],16)).toString(16)).join('');
-  me=e[0];ls.set('gozo-me',me);$('#me').disabled=true;render();
+  me=e[0];ls.set('gozo-me',me);$('#me').disabled=true;$('.who label').textContent='Ciao '+e[2]+' · famiglia';render();
   if(!window.firebase||!FIREBASE.apiKey||FIREBASE.apiKey==='INCOLLA_QUI'){setStatus('Database non ancora collegato: le modifiche restano solo su questo schermo.');return}
   try{firebase.initializeApp(FIREBASE);db=firebase.database().ref('rooms/'+room)}catch(e){setStatus('Database non raggiungibile.');return}
   timer=setTimeout(()=>{if(loaded.size<COLS.length)setStatus('I dati condivisi non arrivano ancora: controlla la connessione.')},10000);
