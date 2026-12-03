@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekend a Gozo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: allegro e pratico, la bacheca di un weekend tra amici
+IDEA: il luzzu, la barca dipinta maltese: blu mare, giallo, rosso, l'occhio
+PICTURE: banda mare con la Cittadella di Victoria, sole e un luzzu; sotto, l'app al lavoro
+COLOUR and TYPE: blu mare dominante, calcare chiaro, rosso e giallo luzzu come accenti; Archivo + Inter
+LAYOUT: testata, schede fisse, viste a tutta larghezza, colonne per giorno che si impilano su telefono */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7ef,#08182a);--card:light-dark(#ffffff,#0f2338);--ink:light-dark(#12233a,#eef3f8);
+--mute:light-dark(#5a6778,#9db0c5);--line:light-dark(#e7dfcf,#1e3651);--sea:light-dark(#0d4f8b,#0a3762);
+--sea2:light-dark(#0a3f70,#072b4d);--sun:#f2b632;--red:#d6402b;--soft:light-dark(#f3ecdd,#132b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{background:var(--sea);color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) 0}
+.hero-top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.hero p{margin:6px 0 0;color:#d6e4f3}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who label{font-size:14px;color:#d6e4f3}
+.who select{background:#fff;color:#12233a;border:0;border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+.gear{background:transparent;border:1.5px solid #ffffff80;color:#fff;border-radius:10px;min-height:44px;padding:0 14px}
+.fams{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fam{display:inline-flex;align-items:center;gap:6px;background:#ffffff1a;border-radius:99px;padding:4px 12px 4px 6px;font-size:14px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
+.scene{display:block;width:100%;height:clamp(96px,16vw,170px);max-width:1240px;margin:8px auto 0}
+.tabs{position:sticky;top:0;z-index:5;background:var(--sea2);display:flex;justify-content:center;gap:4px;padding:6px max(2vw,8px);overflow-x:auto}
+.tabs button{flex:1 1 0;max-width:220px;min-height:52px;border:0;background:transparent;color:#cfe0f1;border-radius:12px;font-family:Archivo,sans-serif;font-weight:700;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.tabs button small{font:500 12px Inter,sans-serif;color:#9fbddb}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button[aria-selected=true] small{color:var(--mute)}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 80px}
+.status{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.status div{margin-top:14px;background:var(--soft);border-left:4px solid var(--sun);padding:10px 14px;border-radius:8px;font-size:15px}
+.view{display:none}.view.on{display:block}
+.vhead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.vhead h2{font-size:clamp(28px,4vw,38px)}
+.vhead p{margin:4px 0 0;color:var(--mute);max-width:62ch}
+.btn{min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:600;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips button{min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.day>h3{font-size:22px;padding:14px 16px;background:var(--soft);display:flex;justify-content:space-between;align-items:baseline}
+.day>h3 small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.slot{padding:10px 16px;border-top:1px solid var(--line)}
+.slot-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slot-h b{font-size:13px;color:var(--mute);font-weight:600}
+.add{border:1.5px dashed var(--line);background:transparent;border-radius:10px;min-height:36px;padding:0 10px;font-size:13px;color:var(--mute)}
+.dish{display:block;width:100%;text-align:left;margin-top:8px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--c,var(--sea));border-radius:12px;padding:10px 12px}
+.dish strong{display:block;font-size:16px}
+.dish span{font-size:13px;color:var(--mute)}
+.meter{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:#2a8a57}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font:800 clamp(26px,4vw,34px) Archivo,sans-serif;white-space:nowrap}
+.stat span{font-size:14px;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.grp{font:700 15px Archivo,sans-serif;padding:12px 16px;background:var(--soft);border-top:1px solid var(--line)}
+.grp:first-child{border-top:0}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.item.done .it b{text-decoration:line-through;color:var(--mute)}
+.ck{width:44px;height:44px;display:grid;place-items:center}
+.ck input{width:24px;height:24px;accent-color:#2a8a57}
+.it b{font-weight:600}.it .q{color:var(--sea);font-weight:600;margin-left:6px}
+:root[data-theme=dark] .it .q{color:#7fb6ea}
+.it small{display:block;color:var(--mute);font-size:13px}
+.item select{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;max-width:150px}
+.x{border:0;background:transparent;color:var(--mute);min-width:36px;min-height:36px;border-radius:8px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.game h3{font-size:20px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--soft)}
+.tag.bambini{background:#f2b63233;color:light-dark(#7a5600,#f2c862)}.tag.adulti{background:#d6402b26;color:light-dark(#a3301f,#f08a7a)}
+.game p{margin:0;font-size:15px}
+.game .mat{font-size:14px;color:var(--mute)}
+.game .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:6px}
+.vote[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#12233a}
+.fams-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:20px}
+.fc{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px 16px}
+.fc h3{font-size:20px}
+.fc dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0 0;font-size:15px}
+.fc dd{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bal{font:800 24px Archivo,sans-serif;margin-top:8px;white-space:nowrap}
+.pos{color:#2a8a57}.neg{color:var(--red)}
+.tr{background:var(--sea);color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:20px}
+.tr h3{font-size:20px;margin-bottom:8px}
+.tr li{padding:6px 0;border-top:1px solid #ffffff26;display:flex;justify-content:space-between;gap:10px}
+.tr li:first-child{border-top:0}.tr ul{list-style:none;margin:0;padding:0}
+.tr b{white-space:nowrap}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 16px;border-top:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0}
+.exp:first-child{border-top:0}
+.exp b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.exp small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.empty{padding:28px 16px;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#04101ccc}
+dialog form{padding:20px;display:flex;flex-direction:column;gap:12px}
+dialog h3{font-size:24px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld>span{font-size:14px;font-weight:600}
+.fld small{color:var(--mute);font-size:13px}
+.fld input:not([type=checkbox]):not([type=radio]),.fld select,.fld textarea{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:16px;width:100%}
+.fld textarea{min-height:130px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fr{display:grid;grid-template-columns:minmax(0,2fr) 1fr 1fr;gap:8px;align-items:end}
+.opt{display:flex;gap:8px;align-items:center;min-height:40px}
+.opt input{width:20px;height:20px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:6px}
+.acts .del{margin-right:auto;background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+.ro .w{display:none!important}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+#lock{position:fixed;inset:0;z-index:30;background:var(--sea);color:#fff;display:grid;place-items:center;padding:24px}
+#lock[hidden]{display:none}
+#lockf{display:flex;flex-direction:column;gap:12px;width:min(340px,100%);text-align:center}
+#lockf h1{font-size:40px;font-weight:800}#lockf p{margin:0;color:#d6e4f3}
+#pin{min-height:56px;border:0;border-radius:12px;text-align:center;font-size:28px;letter-spacing:.3em;color:#12233a;background:#fff}
+#pinerr{min-height:1.5em;color:#ffd27a!important}
+@media(max-width:600px){.item{grid-template-columns:44px minmax(0,1fr)}.item select,.item .x{grid-column:2}.two,.fr{grid-template-columns:1fr 1fr}.fr label:first-child{grid-column:1/-1}.tabs button{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.boat{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <h1 id="title">Weekend a Gozo</h1>
+      <p id="sub">Tre famiglie, un'isola, zero gruppi WhatsApp infiniti.</p>
+      <div class="fams" id="fams"></div>
+    </div>
+    <div class="who">
+      <label for="me">Io sono</label>
+      <select id="me"></select>
+      <button class="gear w" data-act="settings">Impostazioni</button>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1010" cy="52" r="34" fill="#f2b632"/>
+    <path d="M0 132 C120 120 240 112 340 108 C420 106 470 104 500 100 L780 100 C840 104 900 112 980 118 C1060 124 1130 126 1200 128 L1200 170 L0 170Z" fill="#e9d6ad"/>
+    <path d="M0 140 C160 132 300 126 420 124 C600 122 820 126 1000 132 C1080 135 1150 137 1200 138 L1200 170 L0 170Z" fill="#d9bf8a"/>
+    <g transform="translate(0 64)"><g fill="#e9d6ad">
+      <rect x="500" y="20" width="280" height="22"/>
+      <g id="bt"><rect x="500" y="12" width="12" height="10"/></g>
+      <use href="#bt" x="24"/><use href="#bt" x="48"/><use href="#bt" x="72"/><use href="#bt" x="96"/><use href="#bt" x="120"/><use href="#bt" x="144"/><use href="#bt" x="168"/><use href="#bt" x="192"/><use href="#bt" x="216"/><use href="#bt" x="240"/><use href="#bt" x="264"/>
+      <rect x="610" y="-20" width="44" height="40"/>
+      <path d="M612 -20 Q632 -58 652 -20Z"/>
+      <rect x="660" y="-34" width="14" height="54"/>
+      <rect x="590" y="-2" width="20" height="22"/>
+    </g>
+    <g fill="#c9a868"><rect x="616" y="-8" width="8" height="14" rx="4"/><rect x="640" y="-8" width="8" height="14" rx="4"/><rect x="664" y="-26" width="6" height="10" rx="3"/></g></g>
+    <rect x="0" y="146" width="1200" height="24" fill="#0a3f70"/>
+    <path d="M0 146 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V170 H0Z" fill="#0b4a83"/>
+    <g class="boat" transform="translate(180 122)">
+      <path d="M0 22 Q70 44 150 22 L162 4 L150 12 Q70 30 -8 12 L-14 0Z" fill="#1f63b0"/>
+      <path d="M-11 8 Q70 26 154 9 L151 14 Q70 32 -6 15Z" fill="#f2b632"/>
+      <path d="M2 22 Q70 42 148 22 L146 26 Q70 46 4 27Z" fill="#d6402b"/>
+      <path d="M-14 0 L-22 -14 L-8 2Z" fill="#d6402b"/>
+      <ellipse cx="14" cy="16" rx="7" ry="4" fill="#fff"/><circle cx="15" cy="16" r="2.4" fill="#12233a"/>
+    </g>
+  </svg>
+</header>
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-tab="menu">Menu<small id="b-menu"></small></button>
+  <button role="tab" data-tab="spesa">Spesa<small id="b-spesa"></small></button>
+  <button role="tab" data-tab="giochi">Giochi<small id="b-giochi"></small></button>
+  <button role="tab" data-tab="cassa">Cassa<small id="b-cassa"></small></button>
+</nav>
+<div class="status" id="status"></div>
+<main>
+  <section class="view" id="v-menu">
+    <div class="vhead">
+      <div><h2>Menu del weekend</h2><p>Ogni famiglia aggiunge i piatti che porta o cucina. Gli ingredienti finiscono da soli nella lista della spesa.</p></div>
+      <button class="btn w" data-act="newdish">Aggiungi piatto</button>
+    </div>
+    <div class="days" id="days"></div>
+  </section>
+  <section class="view" id="v-spesa">
+    <div class="vhead">
+      <div><h2>Lista della spesa</h2><p id="spesa-sub"></p></div>
+      <div class="row">
+        <button class="btn ghost" data-act="copy">Copia per WhatsApp</button>
+        <button class="btn w" data-act="newextra">Aggiungi articolo</button>
+      </div>
+    </div>
+    <div class="row chips" style="margin-bottom:14px" id="sg"></div>
+    <div id="meter-spesa" class="meter" style="height:10px;margin-bottom:16px"><i></i></div>
+    <ul class="list" id="shop"></ul>
+  </section>
+  <section class="view" id="v-giochi">
+    <div class="vhead">
+      <div><h2>Giochi</h2><p>Proponete, votate con la vostra famiglia e fissate quando giocarci. Il materiale che manca va in spesa con un tocco.</p></div>
+      <button class="btn w" data-act="newgame">Proponi un gioco</button>
+    </div>
+    <div class="row chips" style="margin-bottom:16px" id="gf"></div>
+    <div class="games" id="games"></div>
+  </section>
+  <section class="view" id="v-cassa">
+    <div class="vhead">
+      <div><h2>Cassa comune</h2><p id="split-sub"></p></div>
+      <button class="btn w" data-act="newexp">Aggiungi spesa</button>
+    </div>
+    <div class="summary" id="csum"></div>
+    <div class="tr" id="transfers"></div>
+    <div class="fams-c" id="fcards"></div>
+    <h3 style="font-size:20px;margin-bottom:10px">Movimenti</h3>
+    <div class="list" id="exps"></div>
+  </section>
+</main>
+<dialog id="dlg"><form id="dform"></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<div id="lock" hidden><form id="lockf"><h1>Weekend a Gozo</h1><p>Inserisci il PIN che ti hanno mandato.</p>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN" placeholder="PIN">
+<button class="btn" type="submit">Entra</button><p id="pinerr" role="alert"></p></form></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+{
+const SLOTS=['Colazione','Pranzo','Aperitivo','Cena','Extra'];
+const FCOL=['#1f63b0','#d6402b','#2a8a57','#c58a00'];
+const COLS=['config','menu','extras','checks','games','expenses'];
+const DEF={title:'Weekend a Gozo',dates:'',days:['Venerdì','Sabato','Domenica'],split:'famiglia',
+  families:[{id:'f1',name:'Musiello',adults:2,kids:2},{id:'f2',name:'Marletta',adults:2,kids:1},{id:'f3',name:'De Salvo',adults:2,kids:1}]};
+const S={config:{},menu:{},extras:{},checks:{},games:{},expenses:{}};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let db=null,ro=false,view='menu',me=ls.get('gozo-me')||'',sg=ls.get('gozo-sg')||'prodotto',hideDone=false,gf='tutti',kind='',cur=null,timer=null;
+const loaded=new Set();
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cfg=()=>{const c=S.config.main||{};return{...DEF,...c,families:(c.families&&c.families.length?c.families:DEF.families),days:(c.days&&c.days.length?c.days:DEF.days)}};
+const fam=id=>cfg().families.find(f=>f.id===id);
+const fname=id=>fam(id)?.name||'—';
+const fcol=id=>{const i=cfg().families.findIndex(f=>f.id===id);return i<0?'var(--mute)':FCOL[i%4]};
+const eur=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n||0);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const keyOf=n=>'i-'+(n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'x');
+const list=c=>Object.entries(S[c]).map(([id,d])=>({...d,id})).sort((a,b)=>(a.ts||0)-(b.ts||0));
+const cap=s=>{s=s.trim();return s.charAt(0).toUpperCase()+s.slice(1)};
+const U='g|gr|kg|hg|ml|cl|l|lt|pz|pezzi|conf|confezioni|bott|bottiglie|lattine|vasetti|buste|cucchiai|spicchi|mazzi|mazzo|scatole|x';
+function parseIng(line){line=line.trim().replace(/^[-•*]\s*/,'');if(!line)return null;
+  let m=line.match(new RegExp('^(\\d+[\\d.,/]*\\s*(?:(?:'+U+')\\b\\.?)?)\\s+(?:di\\s+|d\')?(.+)$','i'));if(m)return{q:m[1].trim(),n:cap(m[2])};
+  m=line.match(/^(.+?)\s*[:–]\s*(.+)$/);if(m)return{n:cap(m[1]),q:m[2].trim()};
+  m=line.match(/^(.+?)\s+(\d+[\d.,/]*(?:\s*[a-zà-ù]+)?)$/i);if(m)return{n:cap(m[1]),q:m[2].trim()};
+  return{n:cap(line),q:''}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function setStatus(t){$('#status').innerHTML=t?'<div>'+esc(t)+'</div>':''}
+function handleErr(e){if(e&&e.code==='invalid_argument'){ro=true;render();setStatus('Puoi vedere tutto ma non modificare: chiedi a chi ha creato il link di invitarti come Editor.')}else if(e&&e.code==='quota_exceeded'){toast('Spazio pieno: elimina qualche voce')}else toast('Salvataggio non riuscito, riprova')}
+async function put(c,id,data){if(ro){toast('Sola lettura');return}data={...data};delete data.id;
+  if(!db){S[c]={...S[c],[id]:data};render();return}
+  try{await db.child(c+'/'+id).set(data)}catch(e){handleErr(e)}}
+async function del(c,id){if(ro)return;if(!db){const o={...S[c]};delete o[id];S[c]=o;render();return}
+  try{await db.child(c+'/'+id).remove()}catch(e){handleErr(e)}}
+
+/* ---------- derived ---------- */
+function shopItems(){const m=new Map();
+  const add=(name,q,src,xid)=>{name=(name||'').trim();if(!name)return;const k=keyOf(name);
+    if(!m.has(k))m.set(k,{k,name,qs:[],src:[],extras:[],dish:false});const it=m.get(k);
+    if(q)it.qs.push(q);if(src&&!it.src.includes(src))it.src.push(src);if(xid)it.extras.push(xid);else it.dish=true};
+  list('menu').forEach(d=>(d.ing||[]).forEach(i=>add(i.n,i.q,d.name)));
+  list('extras').forEach(x=>add(x.name,x.qty,x.src||'Extra',x.id));
+  return[...m.values()].map(it=>({...it,ck:S.checks[it.k]||{}})).sort((a,b)=>a.name.localeCompare(b.name,'it'))}
+function cassa(){const c=cfg(),F=c.families;const w=()=>1;
+  const paid={},owe={};F.forEach(f=>{paid[f.id]=0;owe[f.id]=0});let tot=0;
+  list('expenses').forEach(e=>{const a=+e.amount||0;tot+=a;if(paid[e.paidBy]!=null)paid[e.paidBy]+=a;
+    const P=F;const W=P.reduce((s,f)=>s+w(f),0)||1;P.forEach(f=>owe[f.id]+=a*w(f)/W)});
+  const bal=F.map(f=>({f,paid:paid[f.id],owe:owe[f.id],b:paid[f.id]-owe[f.id]}));
+  const cr=bal.filter(x=>x.b>.005).map(x=>({id:x.f.id,v:x.b})).sort((a,b)=>b.v-a.v),de=bal.filter(x=>x.b<-.005).map(x=>({id:x.f.id,v:-x.b})).sort((a,b)=>b.v-a.v);
+  const tr=[];let i=0,j=0;while(i<de.length&&j<cr.length){const v=Math.min(de[i].v,cr[j].v);tr.push({from:de[i].id,to:cr[j].id,v});de[i].v-=v;cr[j].v-=v;if(de[i].v<.005)i++;if(cr[j].v<.005)j++}
+  const people=F.reduce((s,f)=>s+(+f.adults||0)+(+f.kids||0),0);return{tot,bal,tr,people}}
+
+/* ---------- render ---------- */
+function render(){document.body.classList.toggle('ro',ro);const c=cfg();
+  $('#title').textContent=c.title||'Weekend a Gozo';
+  $('#sub').textContent=c.dates?c.dates:"Tre famiglie, un'isola, zero gruppi WhatsApp infiniti.";
+  document.title=c.title||'Weekend a Gozo';
+  $('#fams').innerHTML=c.families.map(f=>`<span class="fam"><i class="dot" style="background:${fcol(f.id)}"></i>${esc(f.name)} · ${(+f.adults||0)+(+f.kids||0)}</span>`).join('');
+  $('#me').innerHTML='<option value="">Scegli la famiglia</option>'+c.families.map(f=>`<option value="${esc(f.id)}"${f.id===me?' selected':''}>${esc(f.name)}</option>`).join('');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===view));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+  renderMenu();renderSpesa();renderGiochi();renderCassa()}
+function renderMenu(){const c=cfg(),dishes=list('menu'),items=shopItems();
+  const days=[...c.days];dishes.forEach(d=>{if(d.day&&!days.includes(d.day))days.push(d.day)});
+  $('#b-menu').textContent=dishes.length?dishes.length+(dishes.length===1?' piatto':' piatti'):'da riempire';
+  $('#days').innerHTML=days.map(day=>{const dd=dishes.filter(d=>d.day===day);
+    return`<div class="day"><h3>${esc(day)}<small>${dd.length?dd.length+(dd.length===1?' piatto':' piatti'):'ancora vuoto'}</small></h3>`+SLOTS.map(sl=>{const ds=dd.filter(d=>(d.slot||'Extra')===sl);
+      return`<div class="slot"><div class="slot-h"><b>${sl}</b><button class="add w" data-act="newdish" data-day="${esc(day)}" data-slot="${sl}">+ aggiungi</button></div>`+ds.map(d=>{
+        const ks=[...new Set((d.ing||[]).map(i=>keyOf(i.n)))],got=ks.filter(k=>S.checks[k]?.done).length;
+        return`<button class="dish" style="--c:${fcol(d.cook)}" data-act="dish" data-id="${esc(d.id)}"><strong>${esc(d.name)}</strong><span>${d.cook?'cucina '+esc(fname(d.cook)):'chi cucina? da decidere'}${d.ppl?' · per '+esc(d.ppl):''}${ks.length?' · spesa '+got+'/'+ks.length:''}</span>${ks.length?`<div class="meter"><i style="width:${Math.round(got/ks.length*100)}%"></i></div>`:''}</button>`}).join('')+'</div>'}).join('')+'</div>'}).join('');
+  void items}
+function renderSpesa(){const items=shopItems(),c=cfg();const done=items.filter(i=>i.ck.done).length,todo=items.length-done;
+  $('#b-spesa').textContent=items.length?(todo?todo+' da prendere':'tutto preso'):'vuota';
+  $('#spesa-sub').textContent=items.length?`${done} di ${items.length} cose prese. Spunta man mano che le metti nel carrello.`:'Le cose da comprare: arrivano dagli ingredienti del menu e puoi aggiungerne a mano (acqua, caffè, carbonella…).';
+  $('#meter-spesa i').style.width=items.length?Math.round(done/items.length*100)+'%':'0';
+  $('#sg').innerHTML=`<button data-act="hidedone" aria-pressed="${hideDone}">Nascondi presi</button>`;
+  const vis=items.filter(i=>!(hideDone&&i.ck.done));
+  if(!items.length){$('#shop').innerHTML='<li class="empty">Nessun articolo. Aggiungi un piatto nel Menu con i suoi ingredienti.</li>';return}
+  if(!vis.length){$('#shop').innerHTML='<li class="empty">Tutto preso. Bravi!</li>';return}
+  const dis=ro?' disabled':'';
+  const row=i=>`<li class="item${i.ck.done?' done':''}"><label class="ck"><input type="checkbox" data-ck="${esc(i.k)}"${i.ck.done?' checked':''}${dis} aria-label="Preso: ${esc(i.name)}"></label>
+    <div class="it"><b>${esc(i.name)}</b>${i.qs.length?`<span class="q">${esc(i.qs.join(' + '))}</span>`:''}<small>${esc(i.src.join(', '))}${i.ck.done&&i.ck.by?' · preso da '+esc(fname(i.ck.by)):''}</small></div>
+    <div class="row">${i.extras.length&&!i.dish?`<button class="x w" data-delx="${esc(i.extras.join(','))}" aria-label="Elimina ${esc(i.name)}">✕</button>`:''}</div></li>`;
+  $('#shop').innerHTML=vis.map(row).join('');void c}
+function renderGiochi(){const c=cfg(),gs=list('games');
+  $('#b-giochi').textContent=gs.length?gs.length+' proposti':'proponi';
+  $('#gf').innerHTML=[['tutti','Tutti'],['bambini','Per bambini'],['adulti','Per adulti'],['insieme','Tutti insieme'],['fissati','In programma']].map(([k,t])=>`<button data-gf="${k}" aria-pressed="${gf===k}">${t}</button>`).join('');
+  const v=gs.filter(g=>gf==='tutti'||(gf==='fissati'?!!g.when:g.per===gf)).sort((a,b)=>(b.votes||[]).length-(a.votes||[]).length);
+  const lab={bambini:'Bambini',adulti:'Adulti',insieme:'Grandi e piccoli'};
+  $('#games').innerHTML=v.length?v.map(g=>{const vs=(g.votes||[]).filter(fam),mine=vs.includes(me);
+    return`<article class="game"><div class="row"><span class="tag ${esc(g.per)}">${lab[g.per]||'Per tutti'}</span>${g.when?`<span class="tag">${esc(g.when)}</span>`:''}</div>
+    <h3>${esc(g.title)}</h3>${g.desc?`<p>${esc(g.desc)}</p>`:''}${g.mat?`<div class="mat">Serve: ${esc(g.mat)}</div>`:''}
+    <div class="foot"><button class="chips vote btn ghost sm w" data-vote="${esc(g.id)}" aria-pressed="${mine}">${mine?'Ci piace':'Mi piace'} · ${vs.length}</button>
+    ${vs.map(id=>`<i class="dot" title="${esc(fname(id))}" style="background:${fcol(id)}"></i>`).join('')}
+    <span style="margin-left:auto" class="row">${g.mat?`<button class="btn ghost sm w" data-mat="${esc(g.id)}">Materiale in spesa</button>`:''}<button class="btn ghost sm w" data-act="game" data-id="${esc(g.id)}">Modifica</button></span></div></article>`}).join(''):'<div class="empty">Nessun gioco qui. Proponine uno!</div>';
+  void c}
+function renderCassa(){const c=cfg(),k=cassa(),ex=list('expenses');
+  $('#b-cassa').textContent=k.tot?eur(k.tot):'nessuna spesa';
+  $('#split-sub').textContent='Chi paga aggiunge la spesa: dove, quanto e chi ha pagato. Ogni importo si divide in parti uguali tra le tre famiglie.';
+  $('#csum').innerHTML=`<div class="stat"><b>${eur(k.tot)}</b><span>speso in totale</span></div><div class="stat"><b>${eur(c.families.length?k.tot/c.families.length:0)}</b><span>quota a famiglia</span></div><div class="stat"><b>${ex.length}</b><span>spese registrate</span></div>`;
+  $('#transfers').innerHTML='<h3>Chi deve a chi</h3>'+(k.tr.length?'<ul>'+k.tr.map(t=>`<li><span>${esc(fname(t.from))} → ${esc(fname(t.to))}</span><b>${eur(t.v)}</b></li>`).join('')+'</ul>':'<div>Tutti in pari. Per ora!</div>');
+  $('#fcards').innerHTML=k.bal.map(x=>`<div class="fc" style="--c:${fcol(x.f.id)}"><h3>${esc(x.f.name)}</h3><dl><dt>Ha pagato</dt><dd>${eur(x.paid)}</dd><dt>Sua quota</dt><dd>${eur(x.owe)}</dd></dl><div class="bal ${x.b>.005?'pos':x.b<-.005?'neg':''}">${x.b>.005?'Riceve ':x.b<-.005?'Deve ':'In pari '}${Math.abs(x.b)>.005?eur(Math.abs(x.b)):''}</div></div>`).join('');
+  $('#exps').innerHTML=ex.length?ex.slice().reverse().map(e=>{const p=eur((+e.amount||0)/(c.families.length||1))+' a famiglia';
+    return`<button class="exp" data-act="exp" data-id="${esc(e.id)}"><span>${esc(e.desc||'Spesa')}</span><b>${eur(+e.amount)}</b><small><i class="dot" style="background:${fcol(e.paidBy)};width:10px;height:10px"></i> pagato da ${esc(fname(e.paidBy))} · ${p}${e.note?' · '+esc(e.note):''}</small></button>`}).join(''):'<div class="empty">Nessuna spesa ancora. Chi paga qualcosa (supermercato, traghetto, benzina, casa) la aggiunge qui.</div>'}
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg'),form=$('#dform');
+const famOpts=(sel,none)=>(none?`<option value="">${none}</option>`:'')+cfg().families.map(f=>`<option value="${esc(f.id)}"${f.id===sel?' selected':''}>${esc(f.name)}</option>`).join('');
+function open(k,html,d){kind=k;cur=d||null;form.innerHTML=html+`<div class="acts">${d&&d.id?'<button type="button" class="btn del" data-act="del">Elimina</button>':''}<button type="button" class="btn ghost" data-act="close">Annulla</button><button class="btn" type="submit">Salva</button></div>`;
+  if(ro)form.querySelectorAll('input,select,textarea,[type=submit],.del').forEach(e=>e.disabled=true);dlg.showModal();const f=form.querySelector('input,textarea');if(f&&!ro)f.focus()}
+function dishForm(d={}){const c=cfg();const days=[...new Set([...c.days,d.day].filter(Boolean))];
+  open('dish',`<h3>${d.id?'Modifica piatto':'Nuovo piatto'}</h3>
+  <label class="fld"><span>Piatto</span><input name="name" required maxlength="80" value="${esc(d.name)}" placeholder="Es. Pasta al forno, Ftira, Grigliata"></label>
+  <div class="two"><label class="fld"><span>Giorno</span><select name="day">${days.map(x=>`<option${x===d.day?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+  <label class="fld"><span>Momento</span><select name="slot">${SLOTS.map(x=>`<option${x===(d.slot||'Cena')?' selected':''}>${x}</option>`).join('')}</select></label></div>
+  <div class="two"><label class="fld"><span>Chi cucina</span><select name="cook">${famOpts(d.cook??me,'Da decidere')}</select></label>
+  <label class="fld"><span>Per quante persone</span><input name="ppl" inputmode="numeric" maxlength="10" value="${esc(d.ppl)}" placeholder="Es. 12"></label></div>
+  <label class="fld"><span>Ingredienti</span><textarea name="ing" placeholder="Uno per riga, es.&#10;1 kg pasta&#10;2 mozzarelle&#10;Pomodori pelati: 3 lattine">${esc((d.ing||[]).map(i=>(i.q?i.q+' ':'')+i.n).join('\n'))}</textarea><small>Ogni riga diventa una voce della lista della spesa. Stessi ingredienti in piatti diversi vengono uniti.</small></label>
+  <label class="fld"><span>Note</span><input name="note" maxlength="140" value="${esc(d.note)}" placeholder="Allergie, varianti, chi porta la pentola…"></label>`,d)}
+function gameForm(g={}){const c=cfg();const whens=c.days.flatMap(d=>['mattina','pomeriggio','sera'].map(t=>d+' '+t));if(g.when&&!whens.includes(g.when))whens.push(g.when);
+  open('game',`<h3>${g.id?'Modifica gioco':'Proponi un gioco'}</h3>
+  <label class="fld"><span>Nome del gioco</span><input name="title" required maxlength="70" value="${esc(g.title)}"></label>
+  <div class="two"><label class="fld"><span>Per chi</span><select name="per">${[['insieme','Grandi e piccoli'],['bambini','Bambini'],['adulti','Adulti']].map(([k,t])=>`<option value="${k}"${k===(g.per||'insieme')?' selected':''}>${t}</option>`).join('')}</select></label>
+  <label class="fld"><span>Quando</span><select name="when"><option value="">Da decidere</option>${whens.map(w=>`<option${w===g.when?' selected':''}>${esc(w)}</option>`).join('')}</select></label></div>
+  <label class="fld"><span>Come si gioca</span><textarea name="desc" maxlength="400" style="min-height:90px">${esc(g.desc)}</textarea></label>
+  <label class="fld"><span>Materiale che serve</span><input name="mat" maxlength="140" value="${esc(g.mat)}" placeholder="Separati da virgola, es. mazzo di carte, post-it"></label>`,g)}
+function expForm(e={}){const c=cfg();
+  open('exp',`<h3>${e.id?'Modifica spesa':'Aggiungi spesa'}</h3>
+  <label class="fld"><span>Dove è stato speso</span><input name="desc" required maxlength="80" value="${esc(e.desc)}" placeholder="Es. Lidl Victoria, traghetto Gozo Channel, distributore"></label>
+  <div class="two"><label class="fld"><span>Importo dello scontrino (€)</span><input name="amount" required inputmode="decimal" value="${e.amount!=null?esc(String(e.amount).replace('.',',')):''}" placeholder="0,00"></label>
+  <label class="fld"><span>Pagato da</span><select name="paidBy" required>${famOpts(e.paidBy||me,'Scegli')}</select></label></div>
+  <label class="fld"><span>Cosa (facoltativo)</span><input name="note" maxlength="140" value="${esc(e.note)}" placeholder="Es. spesa per la grigliata di sabato"></label>
+  <small style="color:var(--mute)">Diviso in parti uguali tra ${c.families.map(f=>esc(f.name)).join(', ')}.</small>`,e)}
+function extraForm(){open('extra',`<h3>Aggiungi alla spesa</h3>
+  <label class="fld"><span>Articoli</span><textarea name="items" required placeholder="Uno per riga, es.&#10;6 bottiglie acqua&#10;Caffè&#10;Carbonella 2 sacchi"></textarea></label>`)}
+function settingsForm(){const c=cfg();
+  open('settings',`<h3>Impostazioni del weekend</h3>
+  <label class="fld"><span>Titolo</span><input name="title" maxlength="60" value="${esc(c.title)}"></label>
+  <label class="fld"><span>Date e luogo</span><input name="dates" maxlength="80" value="${esc(c.dates)}" placeholder="Es. 12–14 dicembre · casa a Xagħra"></label>
+  <label class="fld"><span>Giorni</span><input name="days" maxlength="120" value="${esc(c.days.join(', '))}"><small>Separati da virgola.</small></label>
+  <div class="fld"><span>Famiglie</span>${c.families.map((f,i)=>`<div class="fr"><label class="fld"><small>Nome</small><input name="fn${i}" maxlength="30" value="${esc(f.name)}"></label><label class="fld"><small>Adulti</small><input name="fa${i}" inputmode="numeric" value="${esc(f.adults)}"></label><label class="fld"><small>Bambini</small><input name="fk${i}" inputmode="numeric" value="${esc(f.kids)}"></label></div>`).join('')}</div>
+`)}
+
+form.addEventListener('submit',async ev=>{ev.preventDefault();if(ro)return;const fd=new FormData(form),v=k=>(fd.get(k)||'').toString().trim();
+  if(kind==='dish'){if(!v('name'))return;const ing=v('ing').split('\n').map(parseIng).filter(Boolean);
+    await put('menu',cur?.id||uid(),{name:v('name'),day:v('day'),slot:v('slot'),cook:v('cook'),ppl:v('ppl'),ing,note:v('note'),ts:cur?.ts||Date.now()});toast('Piatto salvato · '+ing.length+' ingredienti in spesa')}
+  else if(kind==='game'){if(!v('title'))return;await put('games',cur?.id||uid(),{title:v('title'),per:v('per'),when:v('when'),desc:v('desc'),mat:v('mat'),votes:cur?.votes||[],ts:cur?.ts||Date.now()})}
+  else if(kind==='exp'){const a=parseFloat(v('amount').replace(/\./g,'').replace(',','.'));if(!(a>0)){toast('Importo non valido');return}if(!v('paidBy')){toast('Chi ha pagato?');return}
+    await put('expenses',cur?.id||uid(),{desc:v('desc'),amount:Math.round(a*100)/100,paidBy:v('paidBy'),parts:[],note:v('note'),ts:cur?.ts||Date.now()});toast('Spesa aggiunta in cassa')}
+  else if(kind==='extra'){const its=v('items').split('\n').map(parseIng).filter(Boolean);for(const i of its)await put('extras',uid(),{name:i.n,qty:i.q,src:'Extra',ts:Date.now()});toast(its.length+' articoli aggiunti')}
+  else if(kind==='settings'){const c=cfg();const families=c.families.map((f,i)=>({id:f.id,name:v('fn'+i)||f.name,adults:Math.max(0,parseInt(v('fa'+i))||0),kids:Math.max(0,parseInt(v('fk'+i))||0)}));
+    const days=v('days').split(',').map(s=>s.trim()).filter(Boolean);
+    await put('config','main',{title:v('title')||DEF.title,dates:v('dates'),days:days.length?days:DEF.days,families,split:'famiglia'})}
+  dlg.close()});
+
+/* ---------- events ---------- */
+document.addEventListener('click',async ev=>{const t=ev.target.closest('button,[data-act]');if(!t)return;const a=t.dataset;
+  if(a.tab){go(a.tab);return}
+  if(a.sg){sg=a.sg;ls.set('gozo-sg',sg);renderSpesa();return}
+  if(a.gf){gf=a.gf;renderGiochi();return}
+  if(a.vote){if(!me){toast('Prima scegli la tua famiglia in alto');$('#me').focus();return}const g=S.games[a.vote];if(!g)return;const vs=(g.votes||[]).filter(x=>x!==me);if(!(g.votes||[]).includes(me))vs.push(me);await put('games',a.vote,{...g,votes:vs});return}
+  if(a.mat){const g=S.games[a.mat];if(!g)return;const its=g.mat.split(',').map(s=>s.trim()).filter(Boolean);for(const n of its)await put('extras',uid(),{name:cap(n),qty:'',src:'Gioco: '+g.title,ts:Date.now()});toast(its.length+' articoli in spesa');return}
+  if(a.delx){for(const id of a.delx.split(','))await del('extras',id);return}
+  switch(a.act){
+    case'newdish':dishForm({day:a.day||cfg().days[0],slot:a.slot||'Cena'});break;
+    case'dish':dishForm({...S.menu[a.id],id:a.id});break;
+    case'newgame':gameForm();break;
+    case'game':gameForm({...S.games[a.id],id:a.id});break;
+    case'newexp':expForm();break;
+    case'exp':expForm({...S.expenses[a.id],id:a.id});break;
+    case'newextra':extraForm();break;
+    case'settings':settingsForm();break;
+    case'hidedone':hideDone=!hideDone;renderSpesa();break;
+    case'close':dlg.close();break;
+    case'del':if(t.dataset.sure){const col={dish:'menu',game:'games',exp:'expenses'}[kind];await del(col,cur.id);dlg.close()}else{t.dataset.sure='1';t.textContent='Sicuro? Tocca di nuovo'}break;
+    case'copy':{const its=shopItems().filter(i=>!i.ck.done);const txt=cfg().title+' · spesa\n'+its.map(i=>'- '+i.name+(i.qs.length?' ('+i.qs.join(' + ')+')':'')).join('\n');
+      try{await navigator.clipboard.writeText(txt);toast('Lista copiata: incollala su WhatsApp')}catch(e){open('copy',`<h3>Copia la lista</h3><label class="fld"><span>Seleziona e copia</span><textarea readonly style="min-height:260px">${esc(txt)}</textarea></label>`)}break}
+  }});
+document.addEventListener('change',async ev=>{const t=ev.target;
+  if(t.id==='me'){me=t.value;ls.set('gozo-me',me);render();return}
+  if(t.dataset.ck){const k=t.dataset.ck,ck=S.checks[k]||{};await put('checks',k,{...ck,done:t.checked,by:t.checked?me:'',at:Date.now()});return}
+  if(t.dataset.buyer){const k=t.dataset.buyer,ck=S.checks[k]||{};await put('checks',k,{...ck,buyer:t.value});return}});
+function go(v){view=['menu','spesa','giochi','cassa'].includes(v)?v:'menu';if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);render()}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+view=['menu','spesa','giochi','cassa'].includes(location.hash.slice(1))?location.hash.slice(1):'menu';
+render();
+
+/* ---------- data: Firebase + PIN ---------- */
+/* CONFIGURAZIONE: incolla qui la configurazione web del tuo progetto Firebase */
+const FIREBASE={apiKey:'AIzaSyBg0jxLAuF5y5fnW1e-vpQEL05iZndsvDc',authDomain:'weekend-gozo.firebaseapp.com',databaseURL:'https://weekend-gozo-default-rtdb.europe-west1.firebasedatabase.app',projectId:'weekend-gozo',storageBucket:'weekend-gozo.firebasestorage.app',messagingSenderId:'1030318056571',appId:'1:1030318056571:web:5bca5e99286e42e96aaede'};
+const PIN_HASH='b20569b3280c98ff7c499de0f96af5bed5b31e4bee5e6a83c24e0ae151d978ce';
+const GAMES=[
+ ['Caccia al tesoro','bambini','Indizi nascosti in casa o in giardino, ognuno porta al successivo. Premio finale: una scatola di cioccolatini.','Carta e penne, scatola di cioccolatini'],
+ ['Strega comanda colore','bambini','La strega chiama un colore: tutti corrono a toccare qualcosa di quel colore prima di essere presi.',''],
+ ['Bowling con le bottiglie','bambini',"Dieci bottiglie vuote riempite un po' d'acqua e una palla. Si tiene il punteggio su un foglio.",'Palla'],
+ ['Tombola','insieme','Perfetta a dicembre: i bambini estraggono i numeri, premi piccoli per ambo, terno, cinquina e tombola.','Tombola con cartelle, fagioli o lenticchie per segnare'],
+ ['Mimo dei film','insieme','Due squadre miste grandi e piccoli: si mima il titolo di un film o cartone, un minuto a turno.','Bigliettini, clessidra o timer del telefono'],
+ ['Chi sono?','insieme','Un personaggio scritto su un post-it in fronte: si indovina facendo solo domande a cui si risponde sì o no.','Post-it, pennarelli'],
+ ['Lupus in fabula','adulti','Lupi contro villaggio: di notte i lupi scelgono, di giorno si discute e si vota. Ideale dopo cena, dai 7 giocatori in su.','Mazzo di carte'],
+ ['Scopa a coppie','adulti','Torneo a coppie miste tra famiglie: chi perde sparecchia.','Carte napoletane'],
+ ['Passeggiata a caccia di conchiglie','insieme','Giro in spiaggia o sulla scogliera: vince chi trova la conchiglia più bella o il sasso più strano.','Sacchetti']];
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function start(pin){$('#lock').hidden=true;
+  if(!window.firebase||!FIREBASE.apiKey||FIREBASE.apiKey==='INCOLLA_QUI'){setStatus('Database non ancora collegato: le modifiche restano solo su questo schermo.');return}
+  try{firebase.initializeApp(FIREBASE);db=firebase.database().ref('rooms/'+(await sha('gozo-room:'+pin)).slice(0,40))}catch(e){setStatus('Database non raggiungibile.');return}
+  timer=setTimeout(()=>{if(loaded.size<COLS.length)setStatus('I dati condivisi non arrivano ancora: controlla la connessione.')},10000);
+  COLS.forEach(c=>{db.child(c).on('value',snap=>{S[c]=snap.val()||{};
+      if(c==='config'&&!loaded.has('config')&&!snap.exists()){db.child('config/main').set(DEF);GAMES.forEach((g,i)=>db.child('games/g0'+(i+1)).set({title:g[0],per:g[1],when:'',desc:g[2],mat:g[3],votes:[],ts:i+1}))}
+      loaded.add(c);if(loaded.size===COLS.length){clearTimeout(timer);setStatus('')}render()},
+    ()=>{clearTimeout(timer);setStatus('Dati non raggiungibili al momento.')})});
+  db.root.child('.info/connected').on('value',s=>{if(loaded.size===COLS.length)setStatus(s.val()?'':'Sei offline: le modifiche partiranno appena torna la connessione.')});
+}
+$('#lockf').addEventListener('submit',async ev=>{ev.preventDefault();const pin=$('#pin').value.trim();
+  if(await sha('gozo-pin:'+pin)===PIN_HASH){ls.set('gozo-pin',pin);start(pin)}else{$('#pinerr').textContent='PIN non corretto, riprova.';$('#pin').select()}});
+(async()=>{const p=ls.get('gozo-pin');if(p&&await sha('gozo-pin:'+p)===PIN_HASH)start(p);else{$('#lock').hidden=false;$('#pin').focus()}})();
+}
+</script>
+</body>
+</html>
